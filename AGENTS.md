@@ -29,7 +29,7 @@ Run a single test file: `pnpm test subscription-usage-limits.test.ts`
 
 ### Core flow
 
-1. **Chat**: Client (`components/chat-interface.tsx`) → `POST /api/chat` → Zhipu AI GLM-5 (OpenAI-compatible SSE streaming, NOT Vercel AI SDK streaming)
+1. **Chat**: Client (`components/chat-interface.tsx`) → `POST /api/chat` → provider chosen by locale (`zh` → Zhipu AI, `en` → Google Gemini), OpenAI-compatible SSE streaming (NOT Vercel AI SDK streaming)
 2. **Auth**: Supabase Auth (SSR cookies). Three Supabase clients in `lib/supabase/`:
    - `server.ts` — server components (cookies-based, returns `null` if unconfigured)
    - `client.ts` — browser client
@@ -47,9 +47,9 @@ Two user populations with different semantics:
 
 | Tier | Daily limit | Model | API key env var | Save history |
 |------|------------|-------|-----------------|-------------|
-| Anonymous | 10 | `glm-4-flash-250414` (or Gemini when `GEMINI_API_KEY` set) | `ZHIPU_API_KEY`/`ZHIPU_API_FREE` | No |
+| Anonymous | 10 | `en`: `gemini-3.8-flash` / `zh`: `glm-4-flash-250414` | `GEMINI_API_KEY` / `ZHIPU_API_KEY`/`ZHIPU_API_FREE` | No |
 | Free (authed) | 10 | same as anonymous | same | No |
-| Pro (monthly/annual) | 30 | `PRO_MODEL` env (defaults to same as free) | `PRO_API_KEY`/`ZHIPU_API_KEY` | Yes |
+| Pro (monthly/annual) | 30 | `PRO_MODEL` env (defaults to same as free) | `PRO_API_KEY` / provider key | Yes |
 
 - **Chinese locale, username/password registration** — after admin approval these users are tier `approved_zh`: unlimited messages (limit = Infinity), no per-day quota, save history.
 

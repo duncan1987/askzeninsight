@@ -1,13 +1,18 @@
 import { createClient } from '@/lib/supabase/server'
-import { getUserSubscription } from '@/lib/subscription'
+import { getUserSubscription, getBasicModel } from '@/lib/subscription'
 import { NextRequest, NextResponse } from 'next/server'
 
+function getRequestLocale(req: NextRequest): string {
+  return req.cookies.get('NEXT_LOCALE')?.value || 'en'
+}
+
 export async function GET(req: NextRequest) {
+  const locale = getRequestLocale(req)
   const supabase = await createClient()
   if (!supabase) {
     return NextResponse.json({
       tier: 'anonymous',
-      model: 'glm-5',
+      model: getBasicModel(locale),
       saveHistory: false,
       authenticated: false,
     })
@@ -32,13 +37,13 @@ export async function GET(req: NextRequest) {
   if (!user) {
     return NextResponse.json({
       tier: 'anonymous',
-      model: 'glm-5',
+      model: getBasicModel(locale),
       saveHistory: false,
       authenticated: false,
     })
   }
 
-  const subscription = await getUserSubscription(user.id)
+  const subscription = await getUserSubscription(user.id, locale)
 
   // Get user profile for avatar
   const { data: profile } = await supabase

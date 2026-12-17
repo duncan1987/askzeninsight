@@ -20,9 +20,9 @@ const PRO_DAILY_LIMIT = 30
 // 加载同一份 .env.local，因此这里按相同规则推导期望模型）
 const useGemini = !!process.env.GEMINI_API_KEY?.trim()
 const FREE_MODEL = useGemini
-  ? (process.env.GEMINI_MODEL || 'gemini-2.0-flash')
+  ? (process.env.GEMINI_MODEL || 'gemini-3.8-flash')
   : 'glm-4-flash-250414'
-const PRO_MODEL = process.env.PRO_MODEL || (useGemini ? 'gemini-2.5-flash' : 'glm-4-flash-250414')
+const PRO_MODEL = process.env.PRO_MODEL || FREE_MODEL
 
 // 测试环境配置
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''

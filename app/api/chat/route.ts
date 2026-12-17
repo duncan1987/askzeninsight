@@ -10,7 +10,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { checkUsageLimit, recordUsage, isWithinPremiumQuota, MESSAGE_LENGTH_LIMIT } from '@/lib/usage-limits'
-import { getUserSubscription } from '@/lib/subscription'
+import { getUserSubscription, getBasicModel } from '@/lib/subscription'
 import { containsSensitiveKeywords, getCrisisResourcesMessage } from '@/lib/sensitive-keywords'
 import { searchRelevantCourses, buildCourseContext } from '@/lib/course-search'
 import { searchKnowledgeBase, buildKbContext } from '@/lib/kb-search'
@@ -155,11 +155,11 @@ export async function POST(req: Request) {
   }
 
   // Get user subscription info to determine model and API key
-  const subscription = await getUserSubscription(userId)
+  const subscription = await getUserSubscription(userId, locale)
   console.log('[Chat API] User tier:', subscription.tier, 'Model:', subscription.model, 'Save history:', subscription.saveHistory)
 
   // Fair Use Policy: Check if pro user is within premium quota
-  // If exceeded, downgrade to basic model (glm-5)
+  // If exceeded, downgrade to the locale's basic model (Zhipu for zh, Gemini for en)
   // approved_zh users are never downgraded
   let model = subscription.model
   let isPremiumModel = false
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
     const withinPremiumQuota = await isWithinPremiumQuota(userId)
     if (!withinPremiumQuota) {
       console.log('[Chat API] Premium quota exceeded, downgrading to basic model')
-      model = 'glm-4-flash-250414'
+      model = getBasicModel(locale)
       isPremiumModel = false
     } else {
       isPremiumModel = true
@@ -420,7 +420,7 @@ export async function POST(req: Request) {
     // GEMINI_API_KEY on Vercel returning 400 "Please pass a valid API key"):
     // retry once with Zhipu and the free model.
     if (!response.ok && [400, 401, 403].includes(response.status) && canFallback) {
-      const primaryError = await response.text()
+      const primaryError = await response.clone().text()
       if (/api\s*key|invalid_argument|unauthenticated|permission/i.test(primaryError)) {
         console.warn('[Chat API] Primary provider auth failed:', response.status, primaryError.substring(0, 200))
         response = await fallBackToZhipu()

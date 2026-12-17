@@ -23,9 +23,9 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 // process and the dev server load the same .env.local).
 const useGemini = !!process.env.GEMINI_API_KEY?.trim()
 const FREE_MODEL = useGemini
-  ? (process.env.GEMINI_MODEL || 'gemini-2.0-flash')
+  ? (process.env.GEMINI_MODEL || 'gemini-3.8-flash')
   : 'glm-4-flash-250414'
-const PRO_MODEL = process.env.PRO_MODEL || (useGemini ? 'gemini-2.5-flash' : 'glm-4-flash-250414')
+const PRO_MODEL = process.env.PRO_MODEL || FREE_MODEL
 
 /**
  * 测试场景1：免费用户 → 月付Pro用户

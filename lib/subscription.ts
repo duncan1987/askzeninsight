@@ -13,18 +13,65 @@ export interface SubscriptionInfo {
   saveHistory: boolean
 }
 
+export interface LocaleModelConfig {
+  model: string
+  apiKey: string
+  apiUrl: string
+}
+
+const ZHIPU_FREE_MODEL = 'glm-4-flash-250414'
+const ZHIPU_CHAT_API_URL = 'https://open.bigmodel.cn/api/paas/v4/chat/completions'
+const GEMINI_FREE_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
+const GEMINI_CHAT_API_URL =
+  process.env.GEMINI_API_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+
+/**
+ * Model/provider selection is driven by the user's UI locale:
+ * - zh -> Zhipu AI (glm-4-flash)
+ * - en -> Google Gemini (gemini-3.8-flash)
+ * Both default to a free model. Undefined locale is treated as English.
+ */
+export function getLocaleModelConfig(locale?: string): LocaleModelConfig {
+  if (locale === 'zh') {
+    return {
+      model: ZHIPU_FREE_MODEL,
+      apiKey: process.env.ZHIPU_API_KEY || process.env.ZHIPU_API_FREE || '',
+      apiUrl: ZHIPU_CHAT_API_URL,
+    }
+  }
+
+  const geminiKey = process.env.GEMINI_API_KEY?.trim() || ''
+  if (geminiKey) {
+    return {
+      model: GEMINI_FREE_MODEL,
+      apiKey: geminiKey,
+      apiUrl: GEMINI_CHAT_API_URL,
+    }
+  }
+
+  // English requests without a Gemini key fall back to the Zhipu free tier
+  // so the service stays available instead of hard-failing.
+  return {
+    model: ZHIPU_FREE_MODEL,
+    apiKey: process.env.ZHIPU_API_KEY || process.env.ZHIPU_API_FREE || '',
+    apiUrl: ZHIPU_CHAT_API_URL,
+  }
+}
+
+/** Free/basic model for the given locale, used for fair-use downgrades. */
+export function getBasicModel(locale?: string): string {
+  return getLocaleModelConfig(locale).model
+}
+
 /**
  * Get user subscription tier and determine which model/API key to use
  */
-export async function getUserSubscription(userId?: string): Promise<SubscriptionInfo> {
+export async function getUserSubscription(userId?: string, locale?: string): Promise<SubscriptionInfo> {
   // Anonymous users use free tier
-  const geminiKey = process.env.GEMINI_API_KEY?.trim()
-  const useGemini = !!geminiKey
-  const freeApiKey = process.env.ZHIPU_API_KEY || process.env.ZHIPU_API_FREE || ''
-  const freeModel = useGemini ? (process.env.GEMINI_MODEL || 'gemini-2.0-flash') : 'glm-4-flash-250414'
-  const freeApiUrl = useGemini
-    ? (process.env.GEMINI_API_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions')
-    : 'https://open.bigmodel.cn/api/paas/v4/chat/completions'
+  const freeConfig = getLocaleModelConfig(locale)
+  const freeApiKey = freeConfig.apiKey
+  const freeModel = freeConfig.model
+  const freeApiUrl = freeConfig.apiUrl
 
   if (!userId) {
     return {
@@ -159,11 +206,9 @@ export async function getUserSubscription(userId?: string): Promise<Subscription
     subscription.refund_status !== 'rejected'
   const plan = subscription?.plan as PlanType | null | undefined
 
-  const proKey = process.env.PRO_API_KEY || (useGemini ? geminiKey : process.env.ZHIPU_API_KEY)
-  const proModel = process.env.PRO_MODEL || (useGemini ? 'gemini-2.5-flash' : 'glm-4-flash-250414')
-  const proApiUrl = process.env.PRO_API_URL || (useGemini
-    ? 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
-    : 'https://open.bigmodel.cn/api/paas/v4/chat/completions')
+  const proKey = process.env.PRO_API_KEY || freeApiKey
+  const proModel = process.env.PRO_MODEL || freeModel
+  const proApiUrl = process.env.PRO_API_URL || freeApiUrl
 
   return {
     tier: isPro ? 'pro' : 'free',

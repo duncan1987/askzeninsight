@@ -56,6 +56,7 @@ const getUserInitials = (fullName?: string) => {
 export function ChatInterface() {
   const t = useTranslations('chat')
   const locale = useLocale()
+  const defaultModel = locale === 'zh' ? 'glm-4-flash-250414' : 'gemini-3.8-flash'
   const [input, setInput] = useState("")
   const [chatMode, setChatMode] = useState<'search' | 'summary'>('search')
   const [messages, setMessages] = useState<Message[]>([])
@@ -68,7 +69,7 @@ export function ChatInterface() {
   const [isSaving, setIsSaving] = useState(false)
   const [userTier, setUserTier] = useState<UserTier>({
     tier: 'anonymous',
-    model: 'glm-4-flash-250414',
+    model: defaultModel,
     saveHistory: false,
     authenticated: false,
     avatar_url: '',
@@ -86,7 +87,7 @@ export function ChatInterface() {
   const [upgradeFeature, setUpgradeFeature] = useState<string>("")
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [shownToastThresholds, setShownToastThresholds] = useState<Set<number>>(new Set())
-  const [currentModel, setCurrentModel] = useState<string>("glm-4-flash-250414")
+  const [currentModel, setCurrentModel] = useState<string>(defaultModel)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const loadedFeedbackMessageIds = useRef<Set<string>>(new Set())
 
@@ -355,7 +356,7 @@ export function ChatInterface() {
       if (fairUseNoticeHeader) {
         const decodedNotice = decodeURIComponent(fairUseNoticeHeader)
         setFairUseNotice(decodedNotice)
-        setCurrentModel("glm-4-flash-250414")
+        setCurrentModel(defaultModel)
       }
 
       const courseRefsHeader = response.headers.get("X-Course-Refs")

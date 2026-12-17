@@ -38,9 +38,9 @@ const adminClient = createClient(supabaseUrl, serviceRoleKey, {
 // 加载同一份 .env.local，因此这里按相同规则推导期望模型）
 const useGemini = !!process.env.GEMINI_API_KEY?.trim()
 const FREE_MODEL = useGemini
-  ? (process.env.GEMINI_MODEL || 'gemini-2.0-flash')
+  ? (process.env.GEMINI_MODEL || 'gemini-3.8-flash')
   : 'glm-4-flash-250414'
-const PRO_MODEL = process.env.PRO_MODEL || (useGemini ? 'gemini-2.5-flash' : 'glm-4-flash-250414')
+const PRO_MODEL = process.env.PRO_MODEL || FREE_MODEL
 
 describe('Immediate Cancellation Logic', () => {
   // 真实用户（subscriptions.user_id 是 UUID 外键，伪造 ID 会导致插入静默失败）

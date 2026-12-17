@@ -1,13 +1,19 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { getSiteConfig } from '@/lib/site'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, getLocale } from 'next-intl/server'
 
 export const dynamic = 'force-dynamic'
 
 export default async function PrivacyPage() {
   const { siteName, legalName, supportEmail, businessAddress } = getSiteConfig()
   const t = await getTranslations('privacyPage')
+  const locale = await getLocale()
+  const isZh = locale === 'zh'
+  const aiProvider = isZh ? 'Zhipu AI' : 'Google Gemini'
+  const aiProviderPossessive = isZh ? "Zhipu AI's" : "Google Gemini's"
+  const aiModel = isZh ? 'glm-4-flash' : 'gemini-3.8-flash'
+  const serverLocation = isZh ? 'China' : 'the United States'
 
   return (
     <div className="min-h-screen">
@@ -99,12 +105,12 @@ export default async function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold">{t('aiModelDataUsage')}</h2>
             <p className="text-muted-foreground">
-              Our Service uses Zhipu AI&apos;s GLM-4.7 model to generate
+              Our Service uses {aiProviderPossessive} {aiModel} model to generate
               responses. When you send a message:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-2">
               <li>
-                Your message is sent to Zhipu AI&apos;s API to generate a response
+                Your message is sent to {aiProviderPossessive} API to generate a response
               </li>
               <li>
                 The AI does not retain your conversation history beyond the current
@@ -121,14 +127,14 @@ export default async function PrivacyPage() {
             <h2 className="text-xl font-semibold">{t('crossBorderTransfer')}</h2>
             <p className="text-muted-foreground">
               <strong>Important Notice:</strong> When you use our Service, your
-              messages are transmitted to Zhipu AI&apos;s servers located in
-              <strong>China</strong> for AI processing. This constitutes a cross-border
-              data transfer from your location to China.
+              messages are transmitted to {aiProviderPossessive} servers located in{' '}
+              <strong>{serverLocation}</strong> for AI processing. This constitutes a
+              cross-border data transfer from your location to {serverLocation}.
             </p>
             <p className="text-muted-foreground">
               <strong>Data Protection:</strong> We ensure that your data is protected
-              during transmission using industry-standard encryption (HTTPS/TLS).
-              Zhipu AI processes your messages solely to generate AI responses and
+              during transmission using industry-standard encryption (HTTPS/TLS).{' '}
+              {aiProvider} processes your messages solely to generate AI responses and
               does not use your data for any other purposes, including:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-2">
@@ -139,8 +145,8 @@ export default async function PrivacyPage() {
             </ul>
             <p className="text-muted-foreground">
               <strong>Your Consent:</strong> By using our Service, you acknowledge and
-              consent to the transfer of your messages to Zhipu AI&apos;s servers in
-              China for the sole purpose of generating AI responses. If you do not
+              consent to the transfer of your messages to {aiProviderPossessive} servers in{' '}
+              {serverLocation} for the sole purpose of generating AI responses. If you do not
               agree to this cross-border data transfer, please discontinue use of the
               Service.
             </p>
@@ -148,7 +154,7 @@ export default async function PrivacyPage() {
               <strong>Data Minimization:</strong> We only transmit the minimum
               necessary data (your message content) required to generate AI responses.
               We do not transmit your account information, payment details, or other
-              personal data to Zhipu AI.
+              personal data to {aiProvider}.
             </p>
           </section>
 
@@ -185,7 +191,7 @@ export default async function PrivacyPage() {
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-2">
               <li>
-                <strong>Service Providers:</strong> With Zhipu AI (for AI response
+                <strong>Service Providers:</strong> With {aiProvider} (for AI response
                 generation), Creem (for payment processing), and Supabase (for
                 data storage) as necessary to provide the Service.
               </li>

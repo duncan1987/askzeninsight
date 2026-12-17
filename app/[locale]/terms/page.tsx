@@ -1,7 +1,7 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { getSiteConfig } from '@/lib/site'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, getLocale } from 'next-intl/server'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
@@ -9,6 +9,10 @@ export const dynamic = 'force-dynamic'
 export default async function TermsPage() {
   const { siteName, legalName, supportEmail, businessAddress } = getSiteConfig()
   const t = await getTranslations('termsPage')
+  const locale = await getLocale()
+  const aiProviders = locale === 'zh'
+    ? '智谱 AI (GLM)、OpenAI、Anthropic'
+    : 'Google (Gemini), OpenAI, Anthropic'
 
   return (
     <div className="min-h-screen">
@@ -153,7 +157,7 @@ export default async function TermsPage() {
                 <strong>AI Model Cost Adjustment:</strong> Subscription fees are
                 subject to adjustment in response to changes in third-party AI model
                 pricing and infrastructure costs. As our service relies on external
-                AI providers (including but not limited to Zhipu AI, OpenAI, Anthropic,
+                AI providers (including but not limited to {aiProviders},
                 and other LLM providers), significant fluctuations in their pricing
                 or the introduction of new cost structures may necessitate corresponding
                 adjustments to our subscription fees. Any such adjustments will be made
