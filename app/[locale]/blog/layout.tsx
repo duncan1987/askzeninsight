@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Blog | Ask Zen Insight - Zen Meditation & Mindfulness',
   description:
-    'Explore articles on meditation techniques, Zen philosophy, mindfulness practices, and spiritual growth. Get guidance from our AI meditation teacher koji.',
+    'Explore articles on meditation techniques, Zen philosophy, mindfulness practices, and spiritual growth—drawn from and fed back into our continuously maintained Zen knowledge base.',
   keywords: [
     'zen meditation blog',
     'mindfulness articles',

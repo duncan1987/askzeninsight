@@ -117,18 +117,22 @@ export default async function TermsPage() {
                 storage
               </li>
               <li>
-                <strong>Pro Plan ($2.99/month):</strong> 30 premium messages per day, chat
-                history saved, advanced AI model, export and share conversations
+                <strong>Pro Plan ($2.99/month):</strong> 30 premium messages per day with
+                deeper knowledge-base retrieval, chat history saved, advanced AI model,
+                export and share conversations
               </li>
               <li>
-                <strong>Annual Plan ($24.99/year):</strong> 30 premium messages per day,
-                chat history saved, advanced AI model, export and share conversations, best value
+                <strong>Annual Plan ($24.99/year):</strong> 30 premium messages per day with
+                deeper knowledge-base retrieval, chat history saved, advanced AI model,
+                export and share conversations, best value
               </li>
             </ul>
             <p className="text-muted-foreground">
               <strong>Fair Use Policy:</strong> To prevent abuse and ensure service
-              stability, premium messages (first 30 per day) use advanced AI models.
-              After exceeding the premium quota, messages will use a basic AI model.
+              stability, premium messages (first 30 per day) use advanced AI models with
+              deeper retrieval across our knowledge base. After exceeding the premium
+              quota, messages will use a basic AI model with lighter knowledge-base
+              retrieval.
             </p>
           </section>
 
@@ -215,11 +219,12 @@ export default async function TermsPage() {
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-2">
               <li>
-                Premium messages (within daily quota) use advanced AI models for higher
-                quality responses
+                Premium messages (within daily quota) use advanced AI models with deeper
+                knowledge-base retrieval for higher quality responses
               </li>
               <li>
                 After exceeding the premium quota, messages will use a basic AI model
+                with lighter knowledge-base retrieval
               </li>
               <li>
                 To prevent abuse and ensure service availability, we may apply

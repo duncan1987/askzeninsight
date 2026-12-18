@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'AI-Powered Zen Meditation Teacher | Ask Zen Insight - Spiritual Guidance',
-  description: 'Discover inner wisdom through mindful conversation with koji, your AI meditation teacher. Get personalized zen guidance, meditation tips, and spiritual support for your daily practice.',
+  description: 'Discover inner wisdom through mindful conversation with koji, your AI meditation teacher. Answers are retrieved from a continuously maintained Zen teacher knowledge base, with Gemini and Zhipu AI summarizing the source material for your daily practice.',
   keywords: ['AI meditation teacher', 'zen spiritual guidance', 'mindfulness AI', 'meditation coach', 'digital zen teacher'],
   openGraph: {
     title: 'AI-Powered Zen Meditation Teacher | Ask Zen Insight',

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions | Ask Zen Insight',
-  description: 'Find answers to common questions about Ask Zen Insight, our AI meditation teacher, subscription plans, and spiritual guidance services.',
+  description: 'Find answers about Ask Zen Insight, our Zen teacher knowledge base, AI models, subscription plans, and spiritual guidance services.',
   keywords: ['FAQ', 'zen meditation questions', 'AI meditation teacher help', 'subscription pricing questions', 'meditation guidance support'],
   openGraph: {
     title: 'Frequently Asked Questions | Ask Zen Insight',

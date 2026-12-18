@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'AI Chat - Zen Meditation Guidance | Ask Zen Insight',
-  description: 'Start a conversation with koji, your AI meditation teacher. Get personalized spiritual guidance, mindfulness tips, and zen wisdom.',
+  description: 'Start a conversation with koji, your AI meditation teacher. Answers are retrieved from a continuously maintained Zen teacher knowledge base and summarized for you.',
   keywords: ['AI chat', 'zen meditation', 'mindfulness conversation', 'spiritual guidance chat', 'meditation teacher AI'],
   openGraph: {
     title: 'AI Chat - Zen Meditation Guidance | Ask Zen Insight',

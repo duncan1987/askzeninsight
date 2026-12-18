@@ -12,11 +12,11 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Pricing & Plans | Ask Zen Insight - AI Meditation Teacher',
-  description: 'Choose the perfect plan for your spiritual journey. Free tier with 10 messages/day, or Premium from $2.99/month with advanced AI and unlimited chat history.',
+  description: 'Choose the perfect plan for your spiritual journey. Every plan draws on the same continuously maintained Zen teacher knowledge base; Pro plans unlock deeper retrieval and summarization with advanced AI.',
   keywords: ['pricing', 'subscription plans', 'AI meditation pricing', 'zen guidance cost', 'meditation app pricing'],
   openGraph: {
     title: 'Pricing & Plans | Ask Zen Insight',
-    description: 'Affordable plans for AI-powered spiritual guidance and meditation support.',
+    description: 'Affordable plans for AI-powered spiritual guidance, grounded in a living Zen knowledge base.',
   },
 }
 
@@ -52,6 +52,17 @@ export default async function PricingPage() {
             <p className="text-muted-foreground text-lg">
               {t('subtitle')}
             </p>
+          </div>
+
+          {/* Knowledge Base */}
+          <div className="mb-12 rounded-lg border border-border bg-muted/50 p-6">
+            <h2 className="text-xl font-bold mb-3">{t('knowledgeBase.title')}</h2>
+            <p className="text-muted-foreground mb-4">{t('knowledgeBase.description')}</p>
+            <ul className="list-disc pl-6 text-sm text-muted-foreground space-y-1">
+              <li>{t('knowledgeBase.point1')}</li>
+              <li>{t('knowledgeBase.point2')}</li>
+              <li>{t('knowledgeBase.point3')}</li>
+            </ul>
           </div>
 
           {/* Pricing Cards */}

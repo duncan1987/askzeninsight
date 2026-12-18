@@ -105,12 +105,15 @@ export default async function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold">{t('aiModelDataUsage')}</h2>
             <p className="text-muted-foreground">
-              Our Service uses {aiProviderPossessive} {aiModel} model to generate
-              responses. When you send a message:
+              Our Service first retrieves relevant passages from our continuously
+              maintained Zen teacher knowledge base, then uses {aiProviderPossessive}{' '}
+              {aiModel} model to summarize and generate a response from them. When you
+              send a message:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-2">
               <li>
-                Your message is sent to {aiProviderPossessive} API to generate a response
+                Your message is used to search the knowledge base, and the retrieved
+                excerpts are sent to {aiProviderPossessive} API to generate a response
               </li>
               <li>
                 The AI does not retain your conversation history beyond the current

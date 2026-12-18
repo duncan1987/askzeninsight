@@ -314,33 +314,32 @@ export async function POST(req: Request) {
       timeoutController.abort()
     })
 
-    // RAG (zh): knowledge base (PDFs + merged courses) is searched FIRST;
-    // course RAG only runs as fallback when the KB has no relevant hit,
-    // so the existing course extraction logic is completely unaffected.
+    // RAG (all locales): the Zen teacher knowledge base is the primary
+    // source—Gemini (en) and Zhipu/GLM (zh) retrieve from it, then summarize.
+    // Course RAG (Chinese course chunks) only runs as a zh fallback when the
+    // KB has no relevant hit.
     let systemPrompt = getSystemPrompt(locale)
     let courseRefs: import('@/lib/course-search').CourseReference[] = []
     let kbRefs: import('@/lib/kb-search').KbReference[] = []
-    if (locale === 'zh') {
-      const lastUserMsg = [...openaiMessages].reverse().find(m => m.role === 'user')
-      if (lastUserMsg) {
+    const lastUserMsg = [...openaiMessages].reverse().find(m => m.role === 'user')
+    if (lastUserMsg) {
+      try {
+        kbRefs = await searchKnowledgeBase(lastUserMsg.content)
+      } catch (err) {
+        console.error('[Chat API] KB search error:', err)
+      }
+      if (kbRefs.length > 0) {
+        systemPrompt += buildKbContext(kbRefs, locale, mode)
+        console.log('[Chat API] Injected', kbRefs.length, 'knowledge base references')
+      } else if (locale === 'zh') {
         try {
-          kbRefs = await searchKnowledgeBase(lastUserMsg.content)
-        } catch (err) {
-          console.error('[Chat API] KB search error:', err)
-        }
-        if (kbRefs.length > 0) {
-          systemPrompt += buildKbContext(kbRefs, locale, mode)
-          console.log('[Chat API] Injected', kbRefs.length, 'knowledge base references')
-        } else {
-          try {
-            courseRefs = await searchRelevantCourses(lastUserMsg.content, locale)
-            if (courseRefs.length > 0) {
-              systemPrompt += buildCourseContext(courseRefs, locale, mode)
-              console.log('[Chat API] Injected', courseRefs.length, 'course references')
-            }
-          } catch (err) {
-            console.error('[Chat API] Course search error:', err)
+          courseRefs = await searchRelevantCourses(lastUserMsg.content, locale)
+          if (courseRefs.length > 0) {
+            systemPrompt += buildCourseContext(courseRefs, locale, mode)
+            console.log('[Chat API] Injected', courseRefs.length, 'course references')
           }
+        } catch (err) {
+          console.error('[Chat API] Course search error:', err)
         }
       }
     }
